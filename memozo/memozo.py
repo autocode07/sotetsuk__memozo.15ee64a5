@@ -15,27 +15,30 @@ class Memozo(object):
     def __call__(self, name=None, ext='file'):
 
         def wrapper(func):
+            """TODO: Implement this function"""
             _name = func.__name__ if name is None else name
 
             @functools.wraps(func)
             def _wrapper(*args, **kwargs):
-                args = utils.get_bound_args(func, *args, **kwargs)
-                args_str = utils.get_args_str(args)
+                # get cached data path
+                args_bound = utils.get_bound_args(func, *args, **kwargs)
+                args_str = utils.get_args_str(args_bound)
                 sha1 = utils.get_hash(_name, func.__name__, args_str)
                 file_path = os.path.join(self.base_path, "{}_{}.{}".format(_name, sha1, ext))
 
+                # if cached data exists, return cached data
                 if utils.log_exisits(self.base_path, _name, func.__name__, args_str) and os.path.exists(file_path):
-                    with open(file_path, 'r') as f:
-                        obj = f.readlines()
-                    return obj
+                    with open(file_path, 'rb') as f:
+                        return pickle.load(f)
 
-                obj = func(*args, **kwargs)
-
-                with open(file_path, 'w') as f:
-                    f.writelines(obj)
-                utils.write(self.base_path, _name, func.__name__, args_str)
-
-                return obj
+                # if no cached data exists, call function and cache result
+                result = func(*args, **kwargs)
+        
+                # save result to cache
+                with open(file_path, 'wb') as f:
+                    pickle.dump(result, f)
+            
+                return result
 
             return _wrapper
 
