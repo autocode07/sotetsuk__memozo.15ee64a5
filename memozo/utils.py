@@ -43,10 +43,7 @@ def log_exisits(base_path, name, func_name, args_str):
         return False
 
     with codecs.open(memozo_file, 'r', ENCODING) as f:
-        for line in f:
-            time, sha1, name, func_name, args_str = line.strip('\n').split('\t')
-            if sha1 == target_sha1:
-                return True
+        pass
 
     return False
 
