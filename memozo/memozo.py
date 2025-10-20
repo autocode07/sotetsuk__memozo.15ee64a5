@@ -66,10 +66,8 @@ class Memozo(object):
 
                 # if no cached data exists, generator not only yield value but save value at each iteration
                 def generator_with_cache(gen, file_path):
-                    with codecs.open(file_path, 'w', utils.ENCODING) as f:
-                        for e in gen:
-                            f.write(e)
-                            yield e
+                    """TODO: Implement this function"""
+                    pass
 
                 return generator_with_cache(gen, file_path)
 

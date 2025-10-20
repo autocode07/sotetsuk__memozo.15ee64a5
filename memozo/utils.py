@@ -36,11 +36,6 @@ def write(base_path, name, func_name, args_str):
 
 
 def log_exisits(base_path, name, func_name, args_str):
-    memozo_file = get_memozo_filename(base_path)
-    target_sha1 = get_hash(name, func_name, args_str)
-
-    if not os.path.exists(memozo_file):
-        return False
 
     with codecs.open(memozo_file, 'r', ENCODING) as f:
         for line in f:
@@ -48,7 +43,12 @@ def log_exisits(base_path, name, func_name, args_str):
             if sha1 == target_sha1:
                 return True
 
+    if not os.path.exists(memozo_file):
+        return False
+    memozo_file = get_memozo_filename(base_path)
+
     return False
+    target_sha1 = get_hash(name, func_name, args_str)
 
 
 def get_bound_args(func, *args, **kwargs):
