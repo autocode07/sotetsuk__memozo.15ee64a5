@@ -50,7 +50,6 @@ class Memozo(object):
             def _wrapper(*args, **kwargs):
                 # get cached data path
                 args = utils.get_bound_args(func, *args, **kwargs)
-                args_str = utils.get_args_str(args)
                 sha1 = utils.get_hash(_name, func.__name__, args_str)
                 file_path = os.path.join(self.base_path, "{}_{}.{}".format(_name, sha1, ext))
 
