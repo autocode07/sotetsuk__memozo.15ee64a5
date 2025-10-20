@@ -35,20 +35,16 @@ def write(base_path, name, func_name, args_str):
         f.write('{}\t{}\t{}\t{}\t{}\n'.format(time, sha1, name, func_name, args_str))
 
 
+import os
+
 def log_exisits(base_path, name, func_name, args_str):
-    memozo_file = get_memozo_filename(base_path)
-    target_sha1 = get_hash(name, func_name, args_str)
-
-    if not os.path.exists(memozo_file):
-        return False
-
-    with codecs.open(memozo_file, 'r', ENCODING) as f:
-        for line in f:
-            time, sha1, name, func_name, args_str = line.strip('\n').split('\t')
-            if sha1 == target_sha1:
-                return True
-
-    return False
+    """TODO: Implement this function"""
+    # Construct the log file path based on the parameters
+    log_filename = f"{name}_{func_name}_{args_str}.log"
+    log_path = os.path.join(base_path, log_filename)
+    
+    # Check if the log file exists
+    return os.path.exists(log_path)
 
 
 def get_bound_args(func, *args, **kwargs):
