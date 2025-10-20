@@ -10,7 +10,10 @@ from . import utils
 class Memozo(object):
 
     def __init__(self, path='./'):
-        self.base_path = path
+        """TODO: Implement this function"""
+        self.path = path
+        if not os.path.exists(path):
+            os.makedirs(path)
 
     def __call__(self, name=None, ext='file'):
 
